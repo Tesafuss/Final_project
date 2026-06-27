@@ -16,12 +16,8 @@ public class DataGenerator {
         return FAKER.internet().password(8, 16);
     }
 
-    public static String randomName() {
-        return FAKER.name().username();
-    }
-
-    public static String randomAdTitle() {
-        return FAKER.commerce().productName();
+    public static String uniqueAdTitle() {
+        return FAKER.name().username() + System.currentTimeMillis();
     }
 
     public static String randomAdDescription() {

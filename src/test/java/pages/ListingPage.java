@@ -18,6 +18,5 @@ public class ListingPage {
     @Step("Нажать «Удалить»")
     public void clickDelete() {
         deleteButton.click();
-        // TODO: если появится диалог подтверждения удаления — подтвердить здесь
     }
 }

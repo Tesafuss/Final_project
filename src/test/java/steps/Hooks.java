@@ -8,7 +8,6 @@ import context.TestContext;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.qameta.allure.selenide.AllureSelenide;
-import io.restassured.response.Response;
 
 import java.util.List;
 
@@ -29,36 +28,22 @@ public class Hooks {
         Configuration.baseUrl = "https://qa-desk.education-services.ru";
         Configuration.browser = "chrome";
         Configuration.browserSize = "1920x1080";
-        // SPA + гонка отрисовки owner-вида -> увеличиваем ожидание
-        Configuration.timeout = 8000;
+
     }
 
     @After
     public void tearDown() {
-        // Очистка через API: удаляем все объявления пользователя
+
         String token = context.getToken();
         if (token != null) {
-            try {
-                // Получаем список всех объявлений пользователя
-                Response response = ApiClient.getMyListings(token);
-
-                if (response.statusCode() == 200) {
-                    // Извлекаем список ID объявлений
-                    List<Integer> listingIds = response.jsonPath().getList("id", Integer.class);
-
-                    // Удаляем каждое объявление
-                    for (Integer id : listingIds) {
-                        ApiClient.deleteListing(String.valueOf(id), token);
-                    }
-
-                    System.out.println("Удалено объявлений через API: " + listingIds.size());
-                }
-            } catch (Exception e) {
-                System.out.println("Ошибка при очистке объявлений через API: " + e.getMessage());
+            List<Integer> ids = ApiClient.getMyListings(token)
+                    .jsonPath().getList("offers.id", Integer.class);
+            int adSize = ids.size();
+            for (Integer id : ids) {
+                ApiClient.deleteListing(String.valueOf(id), token);
             }
+            System.out.println("Удалено объявлений через API: " + adSize);
         }
-
-        // Закрываем браузер
         Selenide.closeWebDriver();
     }
 }

@@ -27,7 +27,7 @@ public class ApiClient {
                 .baseUri(BASE_URL)
                 .header("Authorization", "Bearer " + token)
                 .when()
-                .get("/api/listings/my");
+                .get("/api/profile/listings/1");
     }
 
     @Step("API: удалить объявление {id}")

@@ -5,10 +5,7 @@ import io.qameta.allure.Step;
 
 import static com.codeborne.selenide.Condition.exist;
 import static com.codeborne.selenide.Condition.visible;
-import static com.codeborne.selenide.Selenide.$;
-import static com.codeborne.selenide.Selenide.$x;
-import static com.codeborne.selenide.Selenide.open;
-import static com.codeborne.selenide.Selenide.executeJavaScript;
+import static com.codeborne.selenide.Selenide.*;
 
 public class MainPage {
 
@@ -50,7 +47,7 @@ public class MainPage {
 
     @Step("Поиск объявления по названию «{name}»")
     public void searchByName(String name) {
-        searchInput.sendKeys(name);
+        searchInput.setValue(name);
         searchInput.pressEnter();
     }
 
@@ -65,7 +62,4 @@ public class MainPage {
         searchByName(name);
         $("img[alt='" + name + "']").click();
     }
-
-
-
 }

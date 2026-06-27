@@ -31,7 +31,6 @@ public class RegistrationSteps {
         String email = DataGenerator.randomEmail();
         String password = DataGenerator.randomPassword();
 
-        // Сохраняем в контекст, чтобы следующие шаги могли их использовать
         context.setEmail(email);
         context.setPassword(password);
 

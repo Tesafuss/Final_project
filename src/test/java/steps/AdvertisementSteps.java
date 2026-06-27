@@ -21,7 +21,7 @@ public class AdvertisementSteps {
 
     @Step("Создаем новое объявление")
     private void createNewAd() {
-        String name = "Autotest Ad " + System.currentTimeMillis();
+        String name = DataGenerator.uniqueAdTitle();
         context.setAdTitle(name);
         new MainPage().clickCreateAd();
         new CreateListingPage().createAd(name, DataGenerator.randomAdPrice(), DataGenerator.randomAdDescription());
@@ -46,7 +46,7 @@ public class AdvertisementSteps {
     public void editAd() {
         new MainPage().openAd(context.getAdTitle());
         new ListingPage().clickEdit();
-        String newName = "Edited Ad " + System.currentTimeMillis();
+        String newName = DataGenerator.uniqueAdTitle();
         new EditListingPage().changeNameAndSave(newName);
         context.setAdTitle(newName);
     }

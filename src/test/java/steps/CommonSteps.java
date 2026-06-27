@@ -24,7 +24,7 @@ public class CommonSteps {
         response.then().statusCode(201);
         context.setEmail(email);
         context.setPassword(password);
-        context.setToken(response.jsonPath().getString("access_token"));
+        context.setToken(response.jsonPath().getString("access_token.access_token"));
     }
 
     @Given("пользователь авторизован")

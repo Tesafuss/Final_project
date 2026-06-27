@@ -4,10 +4,9 @@ public class TestContext {
 
     private String email;
     private String password;
-    private String name;
-    private String token;     // токен авторизации, полученный через API
-    private String adTitle;   // название созданного объявления
-    private String adId;      // идентификатор созданного объявления
+    private String token;
+    private String adTitle;
+    private int id;
 
     public String getEmail() {
         return email;
@@ -25,14 +24,6 @@ public class TestContext {
         this.password = password;
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
     public String getToken() {
         return token;
     }
@@ -47,13 +38,5 @@ public class TestContext {
 
     public void setAdTitle(String adTitle) {
         this.adTitle = adTitle;
-    }
-
-    public String getAdId() {
-        return adId;
-    }
-
-    public void setAdId(String adId) {
-        this.adId = adId;
     }
 }
